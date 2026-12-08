@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sagar Pujari — Software Engineering &amp; CSE Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-tint: #f0fdfa;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --teal: #0f766e;
+      --teal-light: #14b8a6;
+      --teal-soft: rgba(15, 118, 110, 0.08);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 12px 28px rgba(15, 118, 110, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--teal);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.92rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, var(--surface-tint) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 4rem;
+    }
+
+    .identity-pill {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 660px;
+      margin-bottom: 1.75rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #0d665f;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(15, 118, 110, 0.35);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.55rem;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .repo-link {
+      display: inline-block;
+      margin-top: 1rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Skills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, #ffffff 0%, var(--surface-tint) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      padding: 1.6rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 2rem 1.4rem;
+      }
+      nav {
+        gap: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">Sagar<span>Pujari</span></div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#goals">Goals</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="identity-pill">B.Tech CSE · 3rd Semester · REVA University · SRN: R25EF229</div>
+      <h1>Hi, I'm Sagar Pujari.<br />Building practical software with clean code.</h1>
+      <p>
+        Computer Science and Engineering undergraduate focused on data structures, algorithms,
+        and full-stack web development—turning classroom concepts into structured, working repositories.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/SagarPujari-gif" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn btn-outline" href="#projects">View Projects</a>
+        <a class="btn btn-outline" href="#contact">Contact Me</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="eyebrow">About Me</div>
+      <h2>Background &amp; Interests</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>
+            I am a 3rd-semester B.Tech Computer Science and Engineering student at REVA University, Bengaluru.
+            I enjoy understanding how software systems work end to end and writing clean, maintainable code.
+          </p>
+        </div>
+        <div class="card">
+          <h3>What I Focus On</h3>
+          <p>
+            My core interests include algorithmic problem solving, version-controlled collaborative development,
+            and building responsive web applications using modern HTML, CSS, JavaScript, and Python.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="eyebrow">My Journey</div>
+      <h2>Development Progress</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Activities 1 &amp; 2</span>
+          <h3>Developer Workflow</h3>
+          <p>
+            Configured VS Code, Git, and GitHub, establishing a disciplined commit and remote
+            synchronization workflow with my foundational Hello-World repository.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Activity 3</span>
+          <h3>Pair Programming</h3>
+          <p>
+            Practiced collaborative coding using GitLens and Live Share—reviewing changes,
+            resolving merge conflicts, and communicating technical decisions.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Activity 4</span>
+          <h3>Algorithmic Practice</h3>
+          <p>
+            Built a structured LeetCode solutions repository to document problem-solving
+            approaches, time/space complexity notes, and clean implementations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="eyebrow">Projects</div>
+      <h2>Selected Repositories</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Activities 1 &amp; 2</span>
+          <h3>Hello-World</h3>
+          <p>
+            Foundational repository created while setting up VS Code, Git, and GitHub
+            version control workflows.
+          </p>
+          <a class="repo-link" href="https://github.com/SagarPujari-gif/Hello-World" target="_blank" rel="noopener">github.com/SagarPujari-gif/Hello-World →</a>
+        </div>
+
+        <div class="card">
+          <span class="tag">Activity 4</span>
+          <h3>leetcode-solutions</h3>
+          <p>
+            Structured collection of LeetCode solutions with clean implementations and
+            documented problem-solving progress.
+          </p>
+          <a class="repo-link" href="https://github.com/SagarPujari-gif/leetcode-solutions" target="_blank" rel="noopener">github.com/SagarPujari-gif/leetcode-solutions →</a>
+        </div>
+
+        <div class="card">
+          <span class="tag">Coursework</span>
+          <h3>Faculty-Management-System</h3>
+          <p>
+            Academic management application designed to organize and manage faculty
+            records efficiently.
+          </p>
+          <a class="repo-link" href="https://github.com/SagarPujari-gif/Faculty-Management-System" target="_blank" rel="noopener">github.com/SagarPujari-gif/Faculty-Management-System →</a>
+        </div>
+
+        <div class="card">
+          <span class="tag">3rd Sem Practice</span>
+          <h3>HackerRank-3rdSem-Portfolio</h3>
+          <p>
+            Portfolio repository tracking 3rd-semester HackerRank coding challenges
+            and algorithmic practice.
+          </p>
+          <a class="repo-link" href="https://github.com/SagarPujari-gif/HackerRank-3rdSem-Portfolio" target="_blank" rel="noopener">github.com/SagarPujari-gif/HackerRank-3rdSem-Portfolio →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="eyebrow">Technical Skills</div>
+      <h2>Tools &amp; Technologies</h2>
+      <div class="skills-wrap">
+        <span class="skill-pill">C</span>
+        <span class="skill-pill">C++</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">Git &amp; GitHub</span>
+        <span class="skill-pill">VS Code &amp; GitLens</span>
+        <span class="skill-pill">Data Structures &amp; Algorithms</span>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="eyebrow">Achievements</div>
+      <h2>Verified Milestones</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Structured GitHub Portfolio</h3>
+          <p>
+            Published and maintained multiple coursework and practice repositories including
+            Hello-World, leetcode-solutions, Faculty-Management-System, and HackerRank-3rdSem-Portfolio.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Collaborative Engineering Practice</h3>
+          <p>
+            Completed pair-programming collaboration workflows using GitLens and Live Share
+            as part of B.Tech CSE Portfolio Building.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="eyebrow">Goals</div>
+      <h2>Learning &amp; Career Aspirations</h2>
+      <div class="card">
+        <h3>Becoming a Skilled Software Engineer</h3>
+        <p>
+          My goal is to build reliable, user-friendly software applications while deepening my
+          foundations in full-stack web development, data structures, and algorithms, and
+          contributing to collaborative open-source projects.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="eyebrow">Contact</div>
+      <h2>Get in Touch</h2>
+      <div class="contact-box">
+        <div>
+          <h3>Sagar Pujari · R25EF229</h3>
+          <p style="color: var(--muted);">Open to collaborating on student projects, coding practice, and software engineering opportunities.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/SagarPujari-gif" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-outline" href="mailto:pujarisagar8758@gmail.com">pujarisagar8758@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Sagar Pujari (R25EF229) · B.Tech CSE, REVA University ·
+    <a href="https://github.com/SagarPujari-gif" target="_blank" rel="noopener">github.com/SagarPujari-gif</a>
+  </footer>
+</body>
+</html>
